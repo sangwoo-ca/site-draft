@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>더씨에이팩토리 — 투자정보분석 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="files/reset.css">
+<link rel="stylesheet" href="files/sub_common.css">
+<link rel="stylesheet" href="files/business.css">
+<style>
+  .main_visual { background-image: url(files/visual_bg.png); }
+  .content_tab { top: 0; }
+  .content_tab ul li a { display: block; }
+  .content_bg section { scroll-margin-top: 80px; }
+  .partners_swiper .swiper-wrapper { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+  .robo_stock_partners .partners_swiper ul li.etoday img { width: 104px; }
+  @media (max-width: 605px) {
+    .robo_stock_partners .partners_swiper ul li.etoday img { width: 18.6667vw; }
+  }
+
+  :root {
+    --ink: #131517; --paper: #ffffff; --band: #f2f3f1; --navy: #17274b; --hair: #cfd2d6; --mute: #5c6168;
+    --on-navy: #dfe3ec; --line-navy: #33456f;
+    --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;    --num: "Space Grotesk", var(--font);  }
+  .caf {margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.8;
+    word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;}
+  .caf a {color: inherit; text-underline-offset: 4px;}
+  .caf p {margin: 0 0 16px;}
+  .caf .wrap {max-width: 1200px; margin: 0 auto; padding: 0 40px;}
+  .caf h1, .caf h2, .caf h3 {font-weight: 700; letter-spacing: -0.03em; margin: 0;}
+  .caf h2 {font-size: 36px; line-height: 1.35; text-wrap: balance;}
+  .caf h3 {font-size: 22px; line-height: 1.4;}
+  .caf .lede {font-size: 19px; line-height: 1.8; max-width: 620px;}
+  .caf .small {font-size: 14px; line-height: 1.7; color: var(--mute);}
+  .caf h2 + .lede {margin-top: 20px;}
+  .caf .top {background: var(--navy); color: var(--paper);}
+  .caf .head {display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 0;}
+  .caf .wordmark {font-weight: 700; font-size: 19px; letter-spacing: 0.08em; line-height: 1.2; text-decoration: none;}
+  .caf .wordmark small {display: block; font-weight: 500; font-size: 10px; letter-spacing: 0.24em; margin-top: 5px; color: var(--on-navy);}
+  .caf .wordmark img { display: block; height: 72px; width: auto; filter: brightness(0) invert(1); }
+  .caf .head .wordmark { display: flex; align-items: center; min-height: 52px; }  .caf .nav {display: flex; gap: 36px; list-style: none; margin: 0; padding: 0;}
+  .caf .menu {position: relative;}
+  .caf .menu > button {font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; color: inherit; background: none; border: 0; padding: 12px 0; cursor: pointer;}
+  .caf .sub {display: none; position: absolute; right: 0; top: 100%; z-index: 10; min-width: 190px; list-style: none; margin: 0; padding: 10px 0;
+    background: var(--paper); color: var(--ink); border: 1px solid var(--hair); font-size: 15px;}
+  .caf .menu:hover .sub, .caf .menu:focus-within .sub, .caf .menu > button[aria-expanded="true"] + .sub {display: block;}
+  .caf .sub a {display: block; padding: 9px 22px; text-decoration: none; white-space: nowrap;}
+  .caf .sub a:hover {background: var(--band);}
+  .caf .sub .etc { border-top: 1px solid var(--hair); margin-top: 8px; padding-top: 8px; }
+  .caf .sub .etc span { display: block; padding: 6px 22px 2px; font-size: 13px; color: var(--mute); }
+  .caf .sub .etc ul { list-style: none; margin: 0; padding: 0; }
+  .caf section {padding: 104px 0;}
+  .caf .tint {background: var(--band);}
+  .caf section:not(.tint) .art {background: var(--band); border-color: var(--band);}
+  .caf .cgrid {display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px; margin-top: 56px; align-items: start;}
+  .caf .cbox {background: var(--paper); padding: 32px;}
+  .caf .cbox dt {font-size: 14px; font-weight: 600;}
+  .caf .cbox dd {margin: 6px 0 0; font-size: 18px; overflow-wrap: anywhere;}
+  .caf .button {display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 16px 40px; font-weight: 600;}
+  .caf .button:hover {background: var(--paper); color: var(--ink); outline: 1px solid var(--ink);}
+  .caf footer {background: var(--ink); color: var(--on-navy); padding: 72px 0 48px; font-size: 15px; line-height: 1.8;}
+  .caf .fgrid {display: grid; grid-template-columns: minmax(0, 6fr) repeat(2, minmax(0, 2fr)); gap: 48px;}
+  .caf footer h4 {font-size: 15px; font-weight: 600; color: var(--paper); margin: 0 0 12px;}
+  .caf footer ul {list-style: none; margin: 0; padding: 0;}
+  .caf footer a {text-decoration: none;}
+  .caf footer a:hover {text-decoration: underline;}
+  .caf footer .etc { margin-top: 12px; font-size: 13px; color: #8d93a0; }
+  .caf .legal {border-top: 1px solid #2f3338; margin-top: 56px; padding-top: 24px; font-size: 13px; line-height: 1.7;}
+  .caf a:focus-visible, .caf button:focus-visible {outline: 2px solid currentColor; outline-offset: 3px;}
+  .caf, .caf * { box-sizing: border-box; }
+  .caf * { font-family: var(--font); }
+  .caf h1, .caf h2, .caf h3, .caf .wordmark, .caf .menu > button, .main_intro h1, section h3, .content_intro h2 { font-family: var(--num); }
+  .caf h1, .caf h2, .caf h3, .main_intro h1, section h3, .content_intro h2 { font-weight: 800; }
+  .caf a:focus-visible, .caf button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (max-width: 900px) {
+  .caf .wrap {padding: 0 20px;}
+  .caf .cgrid {grid-template-columns: minmax(0, 1fr); margin-top: 36px;}
+  .caf .cbox {padding: 24px 20px;}
+  .caf {font-size: 16px;}
+  .caf .head {padding: 16px 0;}
+  .caf .wordmark img { height: 54px; }
+  .caf .head .wordmark { font-size: 14px; letter-spacing: 0.05em; white-space: nowrap; min-height: 44px; }
+  .caf .head { gap: 16px; }
+  .caf .nav {gap: 16px;}
+  .caf .lede {font-size: 17px;}
+  .caf section {padding: 64px 0;}
+  .caf h2 {font-size: 27px;}
+  .caf .fgrid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px;}
+  .caf .fgrid > :first-child {grid-column: 1 / -1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="caf">
+<div class="top">
+  <div class="wrap">
+    <header class="head">
+      <a class="wordmark" href="index.html">THE CA FACTORY</a>
+      <nav aria-label="주 메뉴"><ul class="nav">
+        <li class="menu"><button type="button" aria-expanded="false" aria-controls="m-company">COMPANY</button>
+          <ul class="sub" id="m-company"><li><a href="company.html">회사소개</a></li><li><a href="company.html#history">연혁</a></li><li><a href="company.html#contact">Contact</a></li></ul></li>
+        <li class="menu"><button type="button" aria-expanded="false" aria-controls="m-business">BUSINESS</button>
+          <ul class="sub" id="m-business"><li><a href="business-invest.html">투자정보분석</a></li><li><a href="index.html#ax">AX 전환</a></li><li class="etc"><span>통신사 부가서비스</span><ul><li><a href="business-invest.html#robostock">주식레터</a></li></ul></li><li class="etc"><span>기타 서비스</span><ul><li><a href="https://shopinn.io" target="_blank" rel="noopener">샵인</a></li><li><a href="#">RS31</a></li><li><a href="https://pincash.co.kr" target="_blank" rel="noopener">핀캐시</a></li></ul></li></ul></li>
+      </ul></nav>
+    </header>
+  </div>
+</div>
+</div>
+
+<div class="business_wrap">
+<main>
+        <section class="main_visual">
+            <div class="background"></div>
+            <div class="main_intro inner">
+                <h1>AI Business</h1>
+                <p><em>AI로 시장을 읽고,</em> 투자에 통찰을 더하다</p>
+                <span>정밀한 데이터 분석과 인사이트 도출로
+              <br class="br_mobile" />스마트한 의사결정을 실현하는 AI기술</span>
+            </div>
+        </section>
+        <section class="content_tab">
+            <div class="inner">
+                <ul>
+                    <li class="ai_signal"><a href="#aisignal"><span>AI시그널Pro</span></a></li>
+                    <li class="robo_stock"><a href="#robostock"><span>로보스탁</span></a></li>
+                    <li class="search_signal"><a href="#search"><span>조건검색시그널</span></a></li>
+                </ul>
+            </div>
+        </section>
+        <div class="content_bg">
+            <section class="ai_signal_sec" id="aisignal">
+                <div class="inner content_inner">
+                    <div class="content_intro ai_signal_intro">
+                        <div class="ai_signal_bg">
+                            <img src="files/ai_signal_bg.png" alt="AI시그널" />
+                        </div>
+                        <div class="intro_text">
+                            <h2>AI 시그널Pro</h2>
+                            <p class="main_text">
+                                숫자만 던지는 AI가 아닌<br />
+                                분석과 설명, 전략을 제안하는<br />
+                                AI 투자 플랫폼
+                            </p>
+                            <p class="sub_text">
+                                정량 분석·차트 패턴·예측 모델을 통합한<br class="br_mobile"/>
+                                데이터 기반의 똑똑한 투자 판단
+                            </p>
+                            <a class="service_more ai_signal_more common btn_custom"
+                               href="https://www.aisignalpro.co.kr/?sourceType=em"
+                               target="_blank">서비스 더 알아보기 →</a>
+                        </div>
+                    </div>
+                    <div class="content_sub_bg ai_signal_content">
+                        <div class="intro_header">
+                            <p>
+                                상승의 이유까지 분석하는 투자 AI가<br />
+                                <em>데이터에 근거한 최적의<br class="br_mobile br_tablet" />
+                                    매매 전략을 제시합니다.</em>
+                            </p>
+                        </div>
+                        <ul class="content_list">
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># AI종목분석</span>
+                                    <p class="main_text">
+                                        당신의 주식도 분석해주는 AI<br />
+                                        AI가 분석한<br class="br_mobile br_tablet" />
+                                        <em>종목별 상승확률과 이유</em>
+                                    </p>
+                                    <p class="sub_text">
+                                        내 투자에 납득이 필요한 당신에게<br />
+                                        20여개 기술지표와 펀더멘탈 종합 분석으로<br />
+                                        상승 확률의 근거와 신뢰도를 제공해요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/ai_signal_intro_1.png" alt="AI시그널 프로"/>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_img">
+                                    <img src="files/ai_signal_intro_2.png" alt="AI시그널 프로"/>
+                                </div>
+                                <div class="content_ex">
+                                    <span class="tag"># 매수전략 리포트</span>
+                                    <p class="main_text">
+                                        <em>주식 대가들의 매매철학</em>을 담다<br />
+                                        AI로 재구성한 매매 전략
+                                    </p>
+                                    <p class="sub_text">
+                                        AI가 투자대가 7인의 매매스타일을<br class="br_tablet" />
+                                        학습했어요.<br />
+                                        현 종목에 가장 적합한<br class="br_pc br_tablet" />
+                                        최적의 매수 전략 3가지를 제시해요.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># AI차트예측</span>
+                                    <p class="main_text">
+                                        AI로 <em>미래 주가 흐름을 예측</em>하고<br />
+                                        과거패턴에서 <br class="br_mobile" />새로운 기회를 찾다
+                                    </p>
+                                    <p class="sub_text">
+                                        데이터 기반의 전략으로 수년치 차트 흐름을 학습해<br />
+                                        향후 주가 흐름을 예측해요.<br />
+                                        상승전 패턴 분석으로<br class="tablet" />
+                                        현재 상승 유망종목도 추천합니다.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/ai_signal_intro_3.png" alt="AI시그널 프로"
+                                    />
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_img">
+                                    <img src="files/ai_signal_intro_4.png" alt="AI시그널 프로"
+                                    />
+                                </div>
+                                <div class="content_ex">
+                                    <span class="tag"># AI매매시그널</span>
+                                    <p class="main_text">
+                                        데이터로 완성한 <em>매매 시그널</em
+                                    ><br class="br_mobile br_tablet" />
+                                        단순한<br class="br_pc" />
+                                        알림이 아닌, 전략입니다.
+                                    </p>
+                                    <p class="sub_text">
+                                        AI가 700여개의 독립변수를 딥러닝했어요.<br />
+                                        사야할 종목과 이유,<br class="br_pc br_tablet" />
+                                        AI가 데이터로 정확히 알려드려요.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># 미국주식</span>
+                                    <p class="main_text">
+                                        국내주식은 물론,<br class="br_tablet br_mobile" />
+                                        <em>미국주식까지 한 번에</em><br />
+                                        글로벌 투자 기회를<br class="br_mobile" />
+                                        놓치지 마세요
+                                    </p>
+                                    <p class="sub_text">
+                                        미국증시 3대 거래소(NASDAQ, NYSE, AMEX)<br />
+                                        3,200여개 종목을 분석해<br />
+                                        상승확률과 주가 패턴 분석을 제공해요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/ai_signal_intro_5.png" alt="AI시그널 프로"
+                                    />
+                                </div>
+                            </li>
+                        </ul>
+                        <a class="service_move common btn_custom" href="https://www.aisignalpro.co.kr/?sourceType=em" target="_blank">
+                            서비스 바로가기 →
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="robo_stock_sec" id="robostock">
+                <div class="inner content_inner">
+                    <div class="content_intro robo_stock_intro">
+                        <div class="robo_stock_bg">
+                            <img src="files/robo_bg_1.png" alt="로보스탁" />
+                            <img src="files/robo_bg_2.png" alt="로보스탁" />
+                        </div>
+                        <div class="intro_text">
+                            <h2>로보스탁</h2>
+                            <p class="main_text">
+                                매일 3종목 <br class="br_tablet br_mobile" />AI로봇이 만드는
+                                투자공식
+                            </p>
+                            <p class="sub_text">
+                                고민 없이 따르는 포트폴리오 기반 투자 루틴
+                            </p>
+                            <a class="service_more ai_signal_more btn_custom"
+                               href="https://www.x1.co.kr/robostock.x1?action=robostock"
+                               target="_blank"
+                            >서비스 더 알아보기 →</a>
+                            <a class="service_more ai_signal_more mo btn_custom"
+                               href="https://www.robostock.co.kr/m/main.x1"
+                               target="_blank">서비스 더 알아보기 →</a>
+                        </div>
+                    </div>
+                    <div class="content_sub_bg ai_signal_content">
+                        <div class="intro_header">
+                            <p>
+                                AI 알고리즘의 정밀한 분석과<br class="br_tablet" />
+                                전 종목 스코어링으로 구성된<br class="br_pc br_tablet" />
+                                <em>4개의 포트폴리오가<br class="br_mobile br_tablet" />
+                                    규칙적인 매매를 실현합니다.</em>
+                            </p>
+                        </div>
+                        <ul class="content_list">
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># AI종목추천</span>
+                                    <p class="main_text">
+                                        AI 알고리즘이 제시하는<br class="br_tablet br_mobile" />
+                                        <em>매일 3종목</em> 투자기회<br />
+                                        <em>하루 4번</em> 명확한 매매전략
+                                    </p>
+                                    <p class="sub_text">
+                                        전 종목 분석을 통해<br />
+                                        가장 상승이 유망한 종목을 추천해요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/robo_stock_intro_1.png" alt="로보스탁"/>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_img">
+                                    <img src="files/robo_stock_intro_2.png" alt="AI시그널 프로"/>
+                                </div>
+                                <div class="content_ex">
+                                    <span class="tag"># RS스코어</span>
+                                    <p class="main_text">
+                                        실적·수급·차트·모멘텀·<br class="br_mobile"/>거래대금<br class="br_pc br_tablet" />
+                                        분석으로<br class="br_pc br_mobile" />
+                                        매일, <em>전 종목 스코어링</em>
+                                    </p>
+                                    <p class="sub_text">
+                                        독자적인 종목 랭킹 시스템으로<br />
+                                        지금 뜨는 종목을 한 눈에 확인해보세요.
+                                    </p>
+                                    <p class="sub_text_2">
+                                        <button type="button">
+                                            RS스코어 자세히 알고싶어요
+                                        </button>
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># 포트폴리오</span>
+                                    <p class="main_text">
+                                        급등주, 성장주, 실적주,<br class="br_mobile" />
+                                        우량주<br class="br_pc br_tablet" />
+                                        <em>투자성향 맞춤형</em
+                                        ><br class="br_mobile br_tablet" />
+                                        4개의 포트폴리오
+                                    </p>
+                                    <p class="sub_text">
+                                        개인 투자 성향과 시장 흐름에 맞춘<br />
+                                        4가지 포트폴리오 전략! 원하는 스타일로 선택하세요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/robo_stock_intro_3.png" alt="AI시그널 프로"/>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="robo_stock_partners">
+                            <p>로보스탁은 믿을 수 있는<br />파트너들과 함께합니다</p>
+                            <div class="swiper partners_swiper">
+                                <ul class="swiper-wrapper">
+                                    <li class="swiper-slide kiwoom">
+                                        <img src="files/kiwoom_logo.svg" alt="키움증권" />
+                                    </li>
+                                    <li class="swiper-slide mk">
+                                        <img src="files/mk_logo.svg" alt="매일경제" />
+                                    </li>
+                                    <li class="swiper-slide etoday">
+                                        <img src="files/etoday.png" alt="이투데이" />
+                                    </li>
+                                    <li class="swiper-slide skt">
+                                        <img src="files/skt_logo.svg" alt="skt" />
+                                    </li>
+                                    <li class="swiper-slide kt">
+                                        <img src="files/kt.svg" alt="kt" />
+                                    </li>
+                                </ul>
+                            </div>
+                            <span>and more</span>
+                        </div>
+                        <div class="robo_service">
+                            <a class="service_move btn_custom"
+                               href="https://www.x1.co.kr/robostock.x1?action=robostock"
+                               target="_blank">
+                                로보스탁 서비스 바로가기 →
+                            </a>
+                            <a class="service_move mo btn_custom"
+                               href="https://www.robostock.co.kr/m/main.x1"
+                               target="_blank">
+                                로보스탁 서비스 바로가기 →
+                            </a>
+                            <a class="service_move mk btn_custom"
+                               href="https://mksignal.com/mk"
+                               target="_blank">
+                                MK시그널 서비스 자세히 보기 →
+                            </a>
+                            <p>MK시그널은 언론사 파트너와 함께 제공하는 투자 분석 서비스입니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="search_signal_sec" id="search">
+                <div class="inner content_inner">
+                    <div class="content_intro search_signal_intro">
+                        <div class="search_signal_bg">
+                            <img src="files/search_signal_bg.png"
+                                 alt="조건검색시그널"/>
+                            <img src="files/search_signal_bg_2.png"
+                                 alt="조건검색시그널"/>
+                        </div>
+                        <div class="intro_text">
+                            <h2>조건검색시그널</h2>
+                            <p class="main_text">
+                                상승 유망 종목을 포착하는<br />실시간 조건검색
+                            </p>
+                            <p class="sub_text">
+                                시장 트렌드에 맞는 맞춤형 조건검색식으로<br class="br_mobile"/>
+                                빠른 매수 시그널 제공
+                            </p>
+                            <a class="service_more ai_signal_more common btn_custom"
+                               href="https://www1.kiwoom.com/mobinv/inv/robomarket/service/AW/introduceView"
+                               target="_blank">서비스 더 알아보기 →</a>
+                        </div>
+                    </div>
+                    <div class="content_sub_bg ai_signal_content">
+                        <div class="intro_header">
+                            <p>
+                                투자 성향별 조건검색식으로<br />
+                                <em>상승 유망 종목을 실시간 포착해<br />
+                                    전략적 매매를 지원합니다.</em>
+                            </p>
+                        </div>
+                        <ul class="content_list">
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># 실시간 종목 포착</span>
+                                    <p class="main_text">
+                                        <em>정교한 조건검색, 실시간 포착</em><br />
+                                        시장의 흐름을 놓치지 않아요
+                                    </p>
+                                    <p class="sub_text">
+                                        단기급등주, 우량주 등 상승하는 종목의 특징<br />
+                                        다양한 조건 검색식으로 확인하세요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/search_signal_intro_1.png" alt="조건검색시그널"/>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_img">
+                                    <img src="files/search_signal_intro_2.png" alt="조건검색시그널"/>
+                                </div>
+                                <div class="content_ex">
+                                    <span class="tag"># 수익률 TOP</span>
+                                    <p class="main_text">
+                                        검색식으로 포착한 종목,<br class="br_tablet br_mobile"/>
+                                        진짜 올랐나요?<br />
+                                        <em>랭킹으로 비교</em>해보세요
+                                    </p>
+                                    <p class="sub_text">
+                                        지금 시장에서 성과가 좋은 검색식을 확인해보세요.<br />
+                                        성과검증까지 투명하게.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="content_ex">
+                                    <span class="tag"># 조건검색식</span>
+                                    <p class="main_text">
+                                        <em>나에게 꼭 맞는<br class="br_tablet br_mobile" />검색식</em>을 선택하세요<br />
+                                        투자성향에 맞는<br class="br_mobile" />
+                                        종목을 <br class="br_tablet" />찾아드립니다
+                                    </p>
+                                    <p class="sub_text">
+                                        단기 매매부터 저평가 우량주까지<br />
+                                        쉽고 전략적인 매매를 시작해보세요.
+                                    </p>
+                                </div>
+                                <div class="content_img">
+                                    <img src="files/search_signal_intro_3.png" alt="AI시그널 프로"/>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="search_signal_btn">
+                            <p>조건검색시그널<br />키움증권에서 만나보세요</p>
+                            <img src="files/intro_kiwoom_logo.svg" alt="키움증권" />
+                            <a href="https://www1.kiwoom.com/mobinv/inv/robomarket/service/AW/introduceView"
+                               target="_blank" class="btn_custom">조건검색시그널 이동하기 →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+<div class="rs_popup_wrap">
+        <div class="rs_popup">
+            <button type="button" class="close_btn">
+                <img src="files/close_btn.svg" alt="닫기" />
+            </button>
+            <span>RS스코어</span>
+            <p>
+                <em>인공지능 시스템</em>을 통해<br class="br_tablet br_mobile" />
+                개별 종목의 모멘텀, 수급, 펀더멘탈, 차트 등<br />
+                <em>투자 관련 지표를 분석하고</em><br class="br_tablet br_mobile" />
+                <em>객관화된 로직으로 점수화</em>한 서비스입니다.
+            </p>
+            <ul>
+                <li>
+                    <em>30</em>
+                    <div>
+                        <span>모멘텀</span>
+                        <p>
+                            특정 종목이 속한<br class="br_pc" />
+                            섹터의 상승률과<br />
+                            증권사 리포트,<br class="br_pc" />
+                            공시 중요 뉴스 <br class="br_pc" />등을 분석
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <em>30</em>
+                    <div>
+                        <span>메이저수급</span>
+                        <p>
+                            최근 3거래일간<br class="br_pc" />
+                            기관, 외국인의<br />
+                            순매수량을 분석
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <em>20</em>
+                    <div>
+                        <span>기술적분석</span>
+                        <p>
+                            각종 보조지표와<br class="br_pc" />
+                            주가 상승률을 분석
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <em>10</em>
+                    <div>
+                        <span>펀더멘탈</span>
+                        <p>
+                            매출액, 영업이익<br class="br_pc" />
+                            증가율 등을 분석
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <em>10</em>
+                    <div>
+                        <span>거래대금</span>
+                        <p>
+                            직전 20거래일의<br class="br_pc" />
+                            평균 거래대금 대비<br />
+                            최근 5거래일간<br class="br_pc" />
+                            평균 거래대금을 분석
+                        </p>
+                    </div>
+                </li>
+            </ul>
+            <button type="button" class="close_btn_mo">닫기</button>
+        </div>
+    </div>
+    </div>
+
+<div class="caf">
+  <section class="tint" id="contact">
+    <div class="wrap">
+      <h2>제휴 문의</h2>
+      <p class="lede">협업 또는 제휴를 희망하시면 아래 메일로 연락해 주시기 바랍니다. 접수된 내용은 담당자가 검토한 뒤 회신드리겠습니다.</p>
+      <div class="cgrid">
+        <dl class="cbox">
+          <dt>E-MAIL</dt>
+          <dd>메일 주소 들어갈 자리</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="index.html"><img src="files/the-ca-factory-logo.svg" alt="The CA Factory, Analysts &amp; Engineers" width="260" height="106"></a>
+        <p style="margin-top:20px">유한회사 더씨에이팩토리<br>경기도 남양주시 순화궁로 418, 8층<br>사업자등록번호 713-86-01939</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="company.html">회사소개</a></li><li><a href="company.html#history">연혁</a></li><li><a href="company.html#contact">Contact</a></li></ul></div>
+      <div><h4>Business</h4><ul><li><a href="business-invest.html">투자정보분석</a></li><li><a href="index.html#ax">AX 전환</a></li><li class="etc">통신사 부가서비스</li><li><a href="business-invest.html#robostock">주식레터</a></li><li class="etc">기타 서비스</li><li><a href="https://shopinn.io" target="_blank" rel="noopener">샵인</a></li><li><a href="#">RS31</a></li><li><a href="https://pincash.co.kr" target="_blank" rel="noopener">핀캐시</a></li></ul></div>
+    </div>
+    <p class="legal">이 사이트가 소개하는 서비스의 정보는 투자 권유가 아니며, 투자 결과의 책임은 투자자에게 있습니다. 유한회사 더씨에이팩토리는 유사투자자문업 신고 업체입니다.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+
+  document.querySelectorAll('.menu > button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.menu > button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+      b.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.menu > button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); o.blur(); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu')) document.querySelectorAll('.menu > button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
+  });
+
+
+  var pop = document.querySelector('.rs_popup_wrap');
+  document.querySelector('.sub_text_2 button').addEventListener('click', function () { pop.style.display = 'block'; });
+  pop.querySelectorAll('.close_btn, .close_btn_mo').forEach(function (b) { b.addEventListener('click', function () { pop.style.display = 'none'; }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pop.style.display = 'none'; });
+</script>
+</body>
+</html>
