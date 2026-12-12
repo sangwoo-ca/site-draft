@@ -163,7 +163,9 @@
     .art.fig, .pair.rev .art.fig { height: min(92vw, 480px); margin: 0 -24px; }
     .kicker { font-size: 16px; margin-bottom: 14px; }
     .track { gap: 12px; margin-top: 44px; }
-    .card, .track.fit .card { flex: 0 0 82%; height: 380px; padding: 26px 22px 22px; }
+    .card { flex: 0 0 82%; height: 380px; padding: 26px 22px 22px; }
+    .track.fit { flex-direction: column; overflow-x: visible; cursor: auto; }
+    .track.fit .card { flex: none; }
     .card h3 { font-size: 24px; }
     .next { margin-top: 48px; }
     .next p { font-size: 20px; margin-bottom: 20px; }
