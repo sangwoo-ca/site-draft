@@ -13,11 +13,13 @@
 <link rel="stylesheet" href="files/company.css">
 <style>
   .main_intro span { max-width: 900px; }
+  @media (max-width: 605px) { .main_intro p { font-size: 5.3vw; } }
   .background img:nth-child(1) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; opacity: 0.9; }
   .background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.88) 100%); }
   @media (min-width: 606px) { .history_list ul li .year_box p { margin-left: 30px; } }
   @media (max-width: 605px) { .history_list ul li .year_box .year:empty { display: none; } }
   .company_intro_wrap > ul li { width: auto; min-width: 22%; }
+  .company_intro_wrap > ul { margin-bottom: 0; }
   .company_intro_wrap > ul li b { white-space: nowrap; }
   .company_wrap section[id] { scroll-margin-top: 24px; }
   @media (max-width: 1024px) { .company_intro_wrap > ul { gap: 4vw 6vw; flex-wrap: wrap; } }
@@ -206,25 +208,6 @@
       <b>2020년</b>
      </li>
     </ul>
-    <div class="ceo_comment_wrap">
-     <span>CEO인사말</span>
-     <div class="ceo_comment">
-      <p>
-       더씨에이팩토리는 데이터를 읽고, 그 결과가 실제 일에 쓰이게 만드는 일을 해 왔습니다. <br />
-       온라인 판매자의 되풀이 작업을 덜어 주는 솔루션을 만들고, 수많은 기기와 이용자가 오가는 광고 네트워크를 운영하고 분석하면서
-       기술이 현장에서 어떻게 쓰이는지를 배웠습니다.<br /><br />
-      </p>
-      <p>
-       <em>데이터와 AI로 더 많은 가능성을</em><br />
-       시장의 수치를 분석해 판단의 근거를 만들고, 기업의 업무를 실무자 곁에서 살펴 그 회사에 맞는 AI 도구를 만듭니다.
-       기술이 사람의 자리를 대신하는 것이 아니라, 사람이 쓸 수 있는 시간을 늘려 더 많은 일을 할 수 있게 하는 것.
-       그것이 우리가 생각하는 기술의 쓸모입니다.<br /><br />
-       <em>오래 함께할 수 있는 기술 파트너</em><br />
-       Computation &amp; Analysis, 연산과 분석이라는 이름 그대로 근거 있는 기술을 만들겠습니다.<br />
-       고객의 판단과 일에 실제로 보탬이 되는 파트너가 되도록 꾸준히 나아가겠습니다.
-      </p>
-     </div>
-    </div>
    </div>
   </section>
  </main>
