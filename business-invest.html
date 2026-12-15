@@ -35,12 +35,12 @@
   .caf h2 + .lede {margin-top: 20px;}
   .caf .top {background: var(--navy); color: var(--paper);}
   .caf .head {display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 14px 0;}
-  .caf .wordmark {font-weight: 700; font-size: 19px; letter-spacing: 0.08em; line-height: 1.2; text-decoration: none;}
+  .caf .wordmark {font-weight: 700; font-size: 19px; letter-spacing: 0.02em; line-height: 1.2; text-decoration: none;}
   .caf .wordmark small {display: block; font-weight: 500; font-size: 10px; letter-spacing: 0.24em; margin-top: 5px; color: var(--on-navy);}
   .caf .wordmark img { display: block; height: 72px; width: auto; filter: brightness(0) invert(1); }
   .caf .head .wordmark { display: flex; align-items: center; min-height: 52px; }  .caf .nav {display: flex; gap: 36px; list-style: none; margin: 0; padding: 0;}
   .caf .menu {position: relative;}
-  .caf .menu > button {font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; color: inherit; background: none; border: 0; padding: 12px 0; cursor: pointer;}
+  .caf .menu > button {font: inherit; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: inherit; background: none; border: 0; padding: 12px 0; cursor: pointer;}
   .caf .sub {display: none; position: absolute; right: 0; top: 100%; z-index: 10; min-width: 190px; list-style: none; margin: 0; padding: 10px 0;
     background: var(--paper); color: var(--ink); border: 1px solid var(--hair); font-size: 15px;}
   .caf .menu:hover .sub, .caf .menu:focus-within .sub, .caf .menu > button[aria-expanded="true"] + .sub {display: block;}
@@ -78,7 +78,7 @@
   .caf {font-size: 16px;}
   .caf .head {padding: 16px 0;}
   .caf .wordmark img { height: 54px; }
-  .caf .head .wordmark { font-size: 14px; letter-spacing: 0.05em; white-space: nowrap; min-height: 44px; }
+  .caf .head .wordmark { font-size: 14px; letter-spacing: 0.02em; white-space: nowrap; min-height: 44px; }
   .caf .head { gap: 16px; }
   .caf .nav {gap: 16px;}
   .caf .lede {font-size: 17px;}
@@ -92,15 +92,17 @@
   @media (max-width: 900px) {
   .caf .burger { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 9px; margin-right: -9px; background: none; border: 0; color: inherit; cursor: pointer; }
   .caf .burger span { display: block; height: 2px; background: currentColor; }
-  .caf .head nav { display: none; position: absolute; left: -20px; right: -20px; top: 100%; z-index: 20; background: var(--paper); color: var(--ink); padding: 8px 20px 28px; }
+  .caf .head nav { display: none; position: absolute; left: -20px; right: -20px; top: 100%; z-index: 20; min-height: 100vh; background: var(--paper); color: var(--ink); padding: 8px 20px 28px; }
   .caf .head.open nav { display: block; }
   .caf .nav { display: block; }
-  .caf .menu > button { display: block; width: 100%; text-align: left; font-size: 13px; letter-spacing: 0.06em; color: var(--mute); padding: 20px 0 6px; pointer-events: none; }
-  .caf .sub, .caf .menu:hover .sub { display: block; position: static; min-width: 0; border: 0; padding: 0; font-size: 19px; font-weight: 600; }
-  .caf .sub a { padding: 10px 0; white-space: normal; }
-  .caf .sub .etc { margin-top: 10px; padding-top: 10px; }
-  .caf .sub .etc span { padding: 4px 0 2px; }
-  .caf .sub .etc a { font-size: 17px; font-weight: 500; }
+  .caf .menu > button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; font-size: 16px; color: var(--ink); padding: 18px 0; }
+  .caf .menu > button::after { content: ""; width: 9px; height: 9px; margin: -5px 4px 0 0; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+  .caf .menu > button[aria-expanded="true"]::after { margin-top: 5px; transform: rotate(225deg); }
+  .caf .sub, .caf .menu:hover .sub, .caf .menu:focus-within .sub { display: none; position: static; min-width: 0; border: 0; padding: 8px 0; background: var(--band); font-size: 15px; font-weight: 500; }
+  .caf .menu > button[aria-expanded="true"] + .sub { display: block; }
+  .caf .sub a { padding: 10px 16px; white-space: normal; }
+  .caf .sub .etc { margin-top: 6px; padding-top: 6px; }
+  .caf .sub .etc span { padding: 6px 16px 0; }
   }
 </style>
 </head>
@@ -632,7 +634,8 @@
 
   (function () {
     var head = document.querySelector('.head'), bg = head.querySelector('.burger');
-    function set(open) { head.classList.toggle('open', open); bg.setAttribute('aria-expanded', String(open)); }
+    function set(open) { head.classList.toggle('open', open); bg.setAttribute('aria-expanded', String(open));
+      if (!open) head.querySelectorAll('.menu > button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); }); }
     bg.addEventListener('click', function () { set(!head.classList.contains('open')); });
     head.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
