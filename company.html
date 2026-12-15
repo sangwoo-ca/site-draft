@@ -16,7 +16,7 @@
   @media (max-width: 605px) { .main_intro p { font-size: 5.3vw; } }
   .background img:nth-child(1) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right top; opacity: 0.9; }
   .background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.88) 100%); }
-  @media (max-width: 605px) { .history_list ul li .year_box .year:empty { display: none; } }
+  @media (min-width: 606px) { .history_list ul li .year_box .year.rep { visibility: hidden; } }
   .company_intro_wrap > ul li { width: auto; min-width: 22%; }
   .company_intro_wrap > ul { margin-bottom: 0; }
   .company_intro_wrap > ul li b { white-space: nowrap; }
@@ -92,6 +92,21 @@
   .caf .fgrid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px;}
   .caf .fgrid > :first-child {grid-column: 1 / -1;}
   }
+  .caf .head { position: relative; }
+  .caf .burger { display: none; }
+  @media (max-width: 900px) {
+  .caf .burger { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 9px; margin-right: -9px; background: none; border: 0; color: inherit; cursor: pointer; }
+  .caf .burger span { display: block; height: 2px; background: currentColor; }
+  .caf .head nav { display: none; position: absolute; left: -20px; right: -20px; top: 100%; z-index: 20; background: var(--paper); color: var(--ink); padding: 8px 20px 28px; }
+  .caf .head.open nav { display: block; }
+  .caf .nav { display: block; }
+  .caf .menu > button { display: block; width: 100%; text-align: left; font-size: 13px; letter-spacing: 0.06em; color: var(--mute); padding: 20px 0 6px; pointer-events: none; }
+  .caf .sub, .caf .menu:hover .sub { display: block; position: static; min-width: 0; border: 0; padding: 0; font-size: 19px; font-weight: 600; }
+  .caf .sub a { padding: 10px 0; white-space: normal; }
+  .caf .sub .etc { margin-top: 10px; padding-top: 10px; }
+  .caf .sub .etc span { padding: 4px 0 2px; }
+  .caf .sub .etc a { font-size: 17px; font-weight: 500; }
+  }
 </style>
 </head>
 <body>
@@ -101,7 +116,8 @@
   <div class="wrap">
     <header class="head">
       <a class="wordmark" href="index.html">THE CA FACTORY</a>
-      <nav aria-label="주 메뉴"><ul class="nav">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="메뉴"><span></span><span></span><span></span></button>
+      <nav id="main-nav" aria-label="주 메뉴"><ul class="nav">
         <li class="menu"><button type="button" aria-expanded="false" aria-controls="m-company">COMPANY</button>
           <ul class="sub" id="m-company"><li><a href="company.html">회사소개</a></li><li><a href="company.html#history">연혁</a></li><li><a href="company.html#contact">Contact</a></li></ul></li>
         <li class="menu"><button type="button" aria-expanded="false" aria-controls="m-business">BUSINESS</button>
@@ -146,13 +162,13 @@
         </div>
         <br class="br_mobile" />
         <div class="year_box">
-         <span class="year"></span>
+         <span class="year rep">2026</span>
          <span class="month">01</span>
          <p>벤처기업 인증</p>
         </div>
         <br class="br_mobile" />
         <div class="year_box">
-         <span class="year"></span>
+         <span class="year rep">2026</span>
          <span class="month">01</span>
          <p>DSP 광고 솔루션 사업 인수(플러터랩)</p>
         </div>
@@ -172,7 +188,7 @@
         </div>
         <br class="br_mobile" />
         <div class="year_box">
-         <span class="year"></span>
+         <span class="year rep">2024</span>
          <span class="month">03</span>
          <p>딜메이킹 자동화 솔루션 사업 인수(샵인)</p>
         </div>
@@ -272,6 +288,15 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.menu')) document.querySelectorAll('.menu > button').forEach(function (o) { o.setAttribute('aria-expanded', 'false'); });
   });
+
+
+  (function () {
+    var head = document.querySelector('.head'), bg = head.querySelector('.burger');
+    function set(open) { head.classList.toggle('open', open); bg.setAttribute('aria-expanded', String(open)); }
+    bg.addEventListener('click', function () { set(!head.classList.contains('open')); });
+    head.querySelector('nav').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
 
 </script>
 </body>
